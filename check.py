@@ -34,8 +34,8 @@ for m in matches:
     if first_run:
         continue
     names = [m.get("teamName1"), m.get("teamNameAr1"), m.get("teamName2"), m.get("teamNameAr2")]
-    if any(n and TEAM in n for n in names):
-        notify(f"ماتش جديد: {m.get('teamNameAr1')} ضد {m.get('teamNameAr2')}\n{m.get('stadiumNameAr')}")
+    if any(n and TEAM.lower() in n.lower() for n in names):
+    notify(f"ماتش جديد: {m.get('teamNameAr1')} ضد {m.get('teamNameAr2')}\n{m.get('stadiumNameAr')}")
 
 json.dump(sorted(seen), open(STATE, "w"))
 print(f"checked {len(matches)} matches, first_run={first_run}")
